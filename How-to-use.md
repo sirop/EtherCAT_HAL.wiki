@@ -1,5 +1,21 @@
+1. Start the Etherlab master
+   ````
+   sudo /ewtc/init.d/ethercat start
+   ````
+
+2. Run 
+   ````
+   ./setPDO.sh
+   ````
+from this repo. This script sets the Rx- and TxPdos.  
+
+3.  Then start `halrun` and do:
+
 ````
 loadrt /home/cml/machinekit/src/hal/components/pdort2dc
+# At this point there might be a false positive like:
+# stat: No such file or directory
+# <stdin>:1: module '/home/cml/machinekit/src/hal/components/pdort2free' not loaded
 loadrt threads name1=test1 fp1=0 period1=250000 # the sync period is 250 us, hard coded in the component
 addf pdort2dc.0.update test1
 show pin
