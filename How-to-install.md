@@ -18,7 +18,7 @@ Xenomai and Posix flavours are sufficient.
 * I compiled the EtherCAT components within the machinekit source directory,
 so following http://www.machinekit.io/docs/building-from-source/ would not harm...
 
-* Suppose either _pdort2dc.comp_ is in `~/machinekit/src/hal/components` directory.  
+* Suppose  _pdort2dc.comp_ is in `~/machinekit/src/hal/components` directory.  
 In order to build a RT lib out of it I did:
     ````
     $ /usr/bin/comp pdort2dc.comp
