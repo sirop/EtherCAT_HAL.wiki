@@ -51,3 +51,5 @@ delf pdort2dc.0.update test1 # delete pdort2dc.0.update may or may not prevent a
 unload all
 exit
 ````
+
+The issue of possible seg fault might overlapp with https://github.com/machinekit/machinekit/issues/758 .
