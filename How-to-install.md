@@ -15,20 +15,24 @@ Xenomai and Posix flavours are sufficient.
     $ sudo dpkg -i etherlabmaster*deb
     $ sudo /usr/sbin/update-ethercat-config
 ````
-* I compiled the EtherCAT components within the machinekit source directory,
-so following http://www.machinekit.io/docs/building-from-source/ would not harm...
 
-* Suppose  _pdort2dc.comp_ is in `~/machinekit/src/hal/components` directory.  
+* Suppose  _pdortapi2dc.comp_ is in `~/machinekit/src/hal/components` directory.  
 In order to build a RT lib out of it I did:
     ````
     $ /usr/bin/comp pdort2dc.comp
 
-    $ gcc -o pdort2dc.o -I. -I/usr/include/xenomai -D_GNU_SOURCE -D_REENTRANT -D__XENO__ \
-    -DTHREAD_FLAVOR_ID=2 -DRTAPI -D_GNU_SOURCE -D_FORTIFY_SOURCE=0 -D__MODULE__ -mieee-fp \
-    -I/home/cml/machinekit/include -fPIC -g -funwind-tables -Os -c pdort2dc.c
+    gcc -o pdortapi2dc.o -I.  -D_GNU_SOURCE -D_REENTRANT -DTHREAD_FLAVOR_ID=2 -DRTAPI \
+    -D_GNU_SOURCE -D_FORTIFY_SOURCE=0 -D__MODULE__ - mieee-fp -I/usr/include/linuxcnc \
+    -fPIC -g -funwind-tables -Os -c pdortapi2dc.c
 
-   $ gcc -shared -o pdort2dc.so -fPIC  pdort2dc.o  -Wl,-rpath,/home/cml/machinekit/lib \ 
-    -L/home/cml/machinekit/lib -llinuxcnchal -lethercat -lrt
-   ````
+    gcc -shared -o pdortapi2dc.so -fPIC  pdortapi2dc.o  -Wl,-rpath,/usr/lib -L/usr/lib -llinuxcnchal -lethercat -lrt
+ ````
+* In order to avoid any false "error" messages
+copy to to the lib dir of the current RT flavour:
+```
+   sudo cp pdortapi2dc.so /usr/lib/linuxcnc/xenomai  
+```
+
+  
 
 Next: https://github.com/sirop/EtherCAT_HAL/wiki/How-to-use
