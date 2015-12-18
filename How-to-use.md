@@ -12,7 +12,7 @@ from this repo. This script sets the Rx- and TxPdos.
 3.  Then start `halrun` and do:
 
 ````
-loadrt /home/cml/machinekit/src/hal/components/pdortapi2dc
+loadrt pdortapi2dc
 loadrt threads name1=test1  period1=250000 # the sync period is 250 us, hard coded in the component
 addf pdortapi2dc.0.update test1
 show pin
@@ -44,7 +44,7 @@ Component Pins:
     73        s32   I/O          3000  pdortapi2dc.0.targetVelocity                        0
     73        s32   OUT         67851  pdortapi2dc.0.update.time                           0
 stop
-# delete pdort2dc.0.update may or may not prevent a seg fault.
+# delete pdortapi2dc.0.update may or may not prevent a seg fault.
 delf pdortapi2dc.0.update test1
 delthread test1
 unload all
