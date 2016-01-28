@@ -27,6 +27,8 @@ In order to build a RT lib out of it I did:
 
     gcc -shared -o pdortapi2dc.so -fPIC  pdortapi2dc.o  -Wl,-rpath,/usr/lib -L/usr/lib -llinuxcnchal -lethercat -lrt
  ````
+TODO: _check the usage of libethercat_rtdm.so instead of libethercat.so_ .
+
 * In order to avoid any false "error" messages
 copy to to the lib dir of the current RT flavour:
 ```
